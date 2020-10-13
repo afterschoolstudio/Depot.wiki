@@ -1,2 +1,2 @@
 [[FAQ]]
-- [[FAQ#will-depot-support-json-importing]](Test)
+- [[[FAQ#will-depot-support-json-importing]]](Test)
