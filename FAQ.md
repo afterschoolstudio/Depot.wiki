@@ -1,4 +1,5 @@
-## Will Depot Support JSON Importing?
+# Importing
+## JSON Importing?
 
 Short answer:
 Probably not.
@@ -24,6 +25,6 @@ If your data _is_ structured and follows a specific scheme, you should be able t
 
 Maybe! What this would probably be is a command in Code that you invoke with an open .CSV file that reads in the contents of the .CSV file and outputs a Depot file. You wouldn't be able to save changes _back_ to your .CSV file, but your data should be maintained. One concession here is that all the data would be imported as strings, and then once column conversion is implemented you would just go through and convert the columns to the relevant types.
 
-## Will Depot Support CastleDB / .cdb Importing?
+## CastleDB / .cdb Importing?
 
 Eventually, but hard to say when. CDB and DPO files are very similar, however right now Depot offers a subset of the functionality of Castle. What I wouldn't want is to give people the impression there is exact parity between the formats and people lose data as part of the conversion process. Once there is "sufficient" parity I'd like to make an importer for the files, but in the meantime you can reference some of the key differences between Depot and CastleDB here to better understand how you could hand edit a CDB file to be DPO compatible.
