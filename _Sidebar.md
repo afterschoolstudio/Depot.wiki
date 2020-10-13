@@ -1,6 +1,6 @@
 - [[Home]]  
 - [[FAQ]]
-  - Importers  
+  - [Importers](FAQ#importing)  
     - [JSON](FAQ#json-importing)
     - [CSV](FAQ#csv-importing)
     - [CastleDB/CDB](FAQ#castledb--cdb-importing)
