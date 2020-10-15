@@ -13,3 +13,4 @@ Sheets also have a small set of parameters you can set at the moment of creation
 |---|---|
 | name | The name of the sheet. This is displayed at the top of the Depot file. |
 | description | Description of the sheet. This is used to add text to the top of the Depot file to provide context for the sheet if its open |
+| displayColumn | This is a column in the current sheet that dictates how a line in this sheet is displayed if referenced through a Line Reference Column. This defaults to `id`, but can be changed to any other text, longtext, int, or float column (if available). |
