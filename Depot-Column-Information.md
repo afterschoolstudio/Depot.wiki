@@ -1,0 +1,222 @@
+This is an overview of all the column types currently in Depot. Most every column, in addition to the fields it provides for lines, has some other set of configurable properties. Those are outlined below as well.
+
+## GUID
+
+A GUID is a non-optional column that any given line has. These are used as a way to reference lines for LineRef columns, and also give you the ability to uniquely reference any line in your Depot file.
+
+|Type|Description|Storage Type|Default Value|
+|---|---|---|---|
+| GUID | A generated GUID for the given line. These cannot be edited. | String value | guid as string |
+
+## ID
+
+The ID is the "name" of the line, and is used by default as the line's display column when references somewhere else.
+
+|Type|Description|Storage Type|Default Value|
+|---|---|---|---|
+| ID | The ID of a column. These are ideally unique, and Depot will warn you if you duplicate the value. | String value | index in sheet as string |
+
+## Text
+
+A Text column is just a string of Text. Text columns should be used for inserting small snippets of text for a given line. If you want to enter longer text, you can use the Long Text column type.
+
+|Type|Icon|Description|Storage Type|Default Value|
+|---|---|---|---|---|
+| Text | ![New Text Icon](https://github.com/kkukshtel/Depot/raw/master/images/icons/newText.png) | A standard line of text. | String value | `""` |
+
+### Column Config Options
+
+These are the options available when creating or editing a Text column
+
+|Name|Description|
+|---|---|
+| name | The name of the column. A line's value for this column will use this name as its key |
+| description | Description for the column. This is displayed if you hover the column |
+| defaultValue | A default value for this column |
+
+## Long Text
+
+Long text columns should be used when you need to enter longer strings of text for a given line. Things like paragraph-long text or more should be long text. An added benefit here specifically is that long text fields can be resized in Depot, allowing you to have more room to enter your text.
+
+|Type|Icon|Description|Storage Type|Default Value|
+|---|---|---|---|---|
+| Long Text | ![New Long Text Icon](https://github.com/kkukshtel/Depot/raw/master/images/icons/newLongText.png) | Longer line of text. These fields can be resized in the editor. | String Value | `""` |
+
+### Column Config Options
+
+These are the options available when creating or editing a Long Text column
+
+|Name|Description|
+|---|---|
+| name | The name of the column. A line's value for this column will use this name as its key |
+| description | Description for the column. This is displayed if you hover the column |
+| defaultValue | A default value for this column |
+
+## Float
+
+Float columns are used to enter floating point values, i.e., values with fractional components or values that are extremely large.
+
+|Type|Icon|Description|Storage Type|Default Value|
+|---|---|---|---|---|
+| Float | ![New Float Icon](https://github.com/kkukshtel/Depot/raw/master/images/icons/newFloat.png) | Any number | Number value | `0` |
+
+### Column Config Options
+
+These are the options available when creating or editing a Float column
+
+|Name|Description|
+|---|---|
+| name | The name of the column. A line's value for this column will use this name as its key |
+| description | Description for the column. This is displayed if you hover the column |
+| min | A minimum value that this vaue shouldn' go below (not yet enforced by Depot) |
+| max | A maximum value that this vaue shouldn't go above (not yet enforced by Depot) |
+| defaultValue | A default value for this column |
+
+## Int
+
+Int columns are used to enter integer values. If you need a fractional component to your values, use the Float column instead.
+
+|Type|Icon|Description|Storage Type|Default Value|
+|---|---|---|---|---|
+| Int | ![New Int Icon](https://github.com/kkukshtel/Depot/raw/master/images/icons/newInt.png) | Integer number | Number value | `0` |
+
+### Column Config Options
+
+These are the options available when creating or editing a Int column
+
+|Name|Description|
+|---|---|
+| name | The name of the column. A line's value for this column will use this name as its key |
+| description | Description for the column. This is displayed if you hover the column |
+| min | A minimum value that this vaue shouldn' go below (not yet enforced by Depot) |
+| max | A maximum value that this vaue shouldn't go above (not yet enforced by Depot) |
+| defaultValue | A default value for this column |
+
+## Bool
+
+Bool columns can be used to enter simple `true` or `false` values for a line, with the added benefit of being able to toggle the value as a checkmark. No more spelling `true` as `ture`.
+
+|Type|Icon|Description|Storage Type|Default Value|
+|---|---|---|---|---|
+| Bool | ![New Bool Icon](https://github.com/kkukshtel/Depot/raw/master/images/icons/newBool.png) | True / False boolean value. | true or false | `true` |
+
+### Column Config Options
+
+These are the options available when creating or editing a Bool column
+
+|Name|Description|
+|---|---|
+| name | The name of the column. A line's value for this column will use this name as its key |
+| description | Description for the column. This is displayed if you hover the column |
+| defaultValue | A default value for this column, as `true` or `false` but displayed as a checkmark |
+
+## Image
+
+Image columns are used to link in images to your Depot file. Depot will display the image itself inside of Depot, and on hovering the image you can see an expanded view of your selected image. However, Depot only stores the _relative path_  of the image in the Depot file. Your application is in charge of using that path to load the image. Additonally, images in Depot will only display if they are in a "valid" path from VS Code's perspective. This means your image has to either be in the extension install directory itself, or in your current project as a workspace folder.
+
+|Type|Icon|Description|Storage Type|Default Value|
+|---|---|---|---|---|
+| Image | ![New Image Icon](https://github.com/kkukshtel/Depot/raw/master/images/icons/newImage.png) | Path to an image relative to the location of the Depot file (displayed in the sheet) | String relative path to the image | `""` |
+
+### Column Config Options
+
+These are the options available when creating or editing a Image column
+
+|Name|Description|
+|---|---|
+| name | The name of the column. A line's value for this column will use this name as its key |
+| description | Description for the column. This is displayed if you hover the column |
+| defaultValue | A default value for this column. Note that this is a file path. |
+
+## Single Select
+
+A Single Select column is used like an Enum, allowing you to provide a set of values, and then in Depot be able to use a dropdown menu to select them.
+
+|Type|Icon|Description|Storage Type|Default Value|
+|---|---|---|---|---|
+| Single Select | ![New Single Select Icon](https://github.com/kkukshtel/Depot/raw/master/images/icons/newEnum.png) | Exclusive choice between a set number of choices | String value | `""` |
+
+### Column Config Options
+
+These are the options available when creating or editing a Single Select column
+
+|Name|Description|
+|---|---|
+| name | The name of the column. A line's value for this column will use this name as its key |
+| description | Description for the column. This is displayed if you hover the column |
+| defaultValue | The default value for this single select. This should be an option from the option array below. Depot does not currently validate what you enter here, so b careful. Additionally, Single Select columns do have the option to select no option. In the Depot file, this is saved as an empty string, `""` |
+| options | The options for this column. Options should be declared as list of comma seperated values. Exampe `item1, item2, item3` |
+
+## Multi Select
+
+A Multi-Select column allows you to choose any combination of options from a list of possible values via a dropdown menu. Right now you need to hold `ctrl/cmd` in order to be able to select different values.
+
+|Type|Icon|Description|Storage Type|Default Value|
+|---|---|---|---|---|
+| Multi Select | ![New Multi Select Icon](https://github.com/kkukshtel/Depot/raw/master/images/icons/newMulti.png) | Several choices between a set number of choices | Array of selected values as string | `""` |
+
+### Column Config Options
+
+These are the options available when creating or editing a Multi Select column
+
+|Name|Description|
+|---|---|
+| name | The name of the column. A line's value for this column will use this name as its key |
+| description | Description for the column. This is displayed if you hover the column |
+| defaultValue | The default value for this multi select. This should be an option or comma seperated array of options from the declared options below. Depot does not currently validate what you enter here, so b careful. Additionally, Multi Select columns do have the option to select no option. In the Depot file, this is saved as an empty string, `" |
+| options | The options for this column. Options should be declared as list of comma seperated values. Exampe `item1, item2, item3` |
+
+## Line Reference
+
+A Line Reference column allows you select a Line from any sheet in the current Depot file. This is useful if you want to have Lines in one sheet point to values in another sheet instead of feeling like you need to put all possible values in a single sheet.
+
+|Type|Icon|Description|Storage Type|Default Value|
+|---|---|---|---|---|
+| Line Reference | ![New Line Reference Icon](https://github.com/kkukshtel/Depot/raw/master/images/icons/newLineLink.png) | A reference to a line in a sheet in the current Depot file | String GUID of selected line | `""` |
+
+### Column Config Options
+
+These are the options available when creating or editing a Line Reference column
+
+|Name|Description|
+|---|---|
+| name | The name of the column. A line's value for this column will use this name as its key |
+| description | Description for the column. This is displayed if you hover the column |
+| sheet | This is a reference to a sheet in the current Depot file. This value is stored as that sheet's `guid`. The options and defaultValue of this column are dictated by what sheet you select here. |
+| defaultValue | The default line to select for this column. This is saved as the line's `guid`. If you delete the line referenced here, the value will revert to `""` |
+
+## Sheet Reference
+
+A Sheet Reference column allows you to link in a sheet to your given line. This allows you to point specifific lines at specific tables. For example, you can point a Creatures item drops to a specific table of values, and then if you create a new table with new values, yu can point to the new table instead.
+
+|Type|Icon|Description|Storage Type|Default Value|
+|---|---|---|---|---|
+| Sheet Reference | ![New Sheet Reference Icon](https://github.com/kkukshtel/Depot/raw/master/images/icons/newSheetLink.png) | A reference to a sheet in the current Depot file | String GUID of selected sheet | `""` |
+
+### Column Config Options
+
+These are the options available when creating or editing a Sheet Reference column
+
+|Name|Description|
+|---|---|
+| name | The name of the column. A line's value for this column will use this name as its key |
+| description | Description for the column. This is displayed if you hover the column |
+| defaultValue | This is a reference to a sheet in the current Depot file. This value is stored as that sheet's `guid`. |
+
+## List
+
+A List Column is the most advanced Column in Depot, but also one of the most useful. It allows you to essentially nest a new sheet inside of the current sheet. However, the lines in your "parent" sheet onl contain the data you define inside of them, allowing you to have structured data for your subsheets, but defined at the line level. Lists can be used as metadata, deeper references to othe lines and sheets, etc. They may be confusing at first but you'll get it as soon as you try them out!
+
+|Type|Icon|Description|Storage Type|Default Value|
+|---|---|---|---|---|
+| List | ![New List Icon](https://github.com/kkukshtel/Depot/raw/master/images/icons/newList.png) | An array of structured data | Array of structured values | `[]` |
+
+### Column Config Options
+
+These are the options available when creating or editing a List column
+
+|Name|Description|
+|---|---|
+| name | The name of the column. A line's value for this column will use this name as its key. Additionally, when you create this column, the name here is used as the name of the underlying sheet this List uses to structure its data. |
+| description | Description for the column. This is displayed if you hover the column |
+
