@@ -2,6 +2,7 @@
 - [[Tutorial Video]]  
 - [[Depot Sheet Information]]  
 - [[Depot Column Information]]  
+- [[Depot vs. CastleDB]]
 - [[FAQ]]
   - [Importers](FAQ#importing)  
     - [JSON](FAQ#json-importing)
