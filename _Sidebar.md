@@ -1,5 +1,6 @@
 - [[Home]]  
 - [[Tutorial Video]]  
+- [[Depot Sheet Information]]  
 - [[Depot Column Information]]  
 - [[FAQ]]
   - [Importers](FAQ#importing)  
