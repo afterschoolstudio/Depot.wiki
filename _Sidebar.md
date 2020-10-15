@@ -1,5 +1,6 @@
 - [[Home]]  
 - [[Tutorial Video]]  
+- [[Depot Column Information]]  
 - [[FAQ]]
   - [Importers](FAQ#importing)  
     - [JSON](FAQ#json-importing)
