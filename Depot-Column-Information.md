@@ -1,4 +1,19 @@
-This is an overview of all the column types currently in Depot. Most every column, in addition to the fields it provides for lines, has some other set of configurable properties. Those are outlined below as well.
+This is an overview of all the column types currently in Depot. Most every column, in addition to the fields it provides for lines, has some other set of configurable properties. Those are outlined below as well.  
+
+[GUID](#GUID)  
+[ID](#ID)  
+[Text](#Text)  
+[Long Text](#Long-Text)  
+[Float](#Float)  
+[Int](#Int)  
+[Bool](#Bool)  
+[Image](#Image)  
+[Single Select](#Single-Select)  
+[Multi Select](#Multi-Select)  
+[Line Reference](#Line-Reference)  
+[Sheet Reference](#Sheet-Reference)  
+[List](#List)  
+
 
 ## GUID
 
