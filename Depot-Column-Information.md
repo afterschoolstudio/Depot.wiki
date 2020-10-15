@@ -1,3 +1,11 @@
+Columns in Depot provide structure to lines in a given sheet. A Column added to a sheet adds an entry for its type into every line currently in the sheet and any line added to that sheet. Depot already provides column types for most common primitive types used in programs, but also has a few other more complex types that help you better structure and reference your current data.
+
+## Column Editing
+
+In addition the the column information below, a column itself can be edited by just clicking its name inside of depot. Once you've made changes to the column that you want to save, click save. Everything will be updated accordingly to match with your changes.
+
+## Depot Column Types
+
 This is an overview of all the column types currently in Depot. Most every column, in addition to the fields it provides for lines, has some other set of configurable properties. Those are outlined below as well.  
 
 [GUID](#GUID)  
@@ -13,6 +21,8 @@ This is an overview of all the column types currently in Depot. Most every colum
 [Line Reference](#Line-Reference)  
 [Sheet Reference](#Sheet-Reference)  
 [List](#List)  
+
+## Column Editing
 
 
 ## GUID
