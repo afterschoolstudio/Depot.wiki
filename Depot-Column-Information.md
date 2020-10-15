@@ -22,9 +22,6 @@ This is an overview of all the column types currently in Depot. Most every colum
 [Sheet Reference](#Sheet-Reference)  
 [List](#List)  
 
-## Column Editing
-
-
 ## GUID
 
 A GUID is a non-optional column that any given line has. These are used as a way to reference lines for LineRef columns, and also give you the ability to uniquely reference any line in your Depot file.
