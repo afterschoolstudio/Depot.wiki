@@ -4,6 +4,15 @@ Columns in Depot provide structure to lines in a given sheet. A Column added to 
 
 In addition the the column information below, a column itself can be edited by just clicking its name inside of depot. Once you've made changes to the column that you want to save, click save. Everything will be updated accordingly to match with your changes.
 
+## Column Updating
+
+As Depot evolves, it becomes clear that columns need different metadata fields to be able to provide a better experience using Depot. When a new field is added into a column in Depot, provided you have the latest version of Depot, you will use that new column by default. However, Depot won't automatically upgrade old columns for you. Instead, when you open a column, if you see a button prompting you to upgrade, you can click it to change your column to the new schema:
+
+![Column Update Example](https://user-images.githubusercontent.com/7715279/96311398-5dbd3b80-0fd7-11eb-80aa-dbe14c160d8b.png)
+
+These upgrades never touch your actual data, just the column in the .dpo file. If you have other thoughts about this, [feel free to contribute your strong opinions here](https://github.com/kkukshtel/Depot/issues/23).
+
+
 ## Depot Column Types
 
 This is an overview of all the column types currently in Depot. Most every column, in addition to the fields it provides for lines, has some other set of configurable properties. Those are outlined below as well.  
@@ -185,8 +194,9 @@ These are the options available when creating or editing a Multi Select column
 |---|---|
 | name | The name of the column. A line's value for this column will use this name as its key |
 | description | Description for the column. This is displayed if you hover the column |
-| defaultValue | The default value for this multi select. This should be an option or comma seperated array of options from the declared options below. Depot does not currently validate what you enter here, so b careful. Additionally, Multi Select columns do have the option to select no option. In the Depot file, this is saved as an empty string, `" |
-| options | The options for this column. Options should be declared as list of comma seperated values. Exampe `item1, item2, item3` |
+| defaultValue | The default value for this multi select. This should be an option or comma separated array of options from the declared options below. Depot does not currently validate what you enter here, so b careful. Additionally, Multi Select columns do have the option to select no option. In the Depot file, this is saved as an empty string, `" |
+| options | The options for this column. Options should be declared as list of comma separated values. Example `item1, item2, item3` |
+| displayType | Should this field display horizontally or vertically in line. |
 
 ## Line Reference
 
