@@ -175,7 +175,7 @@ A Multi-Select column allows you to choose any combination of options from a lis
 
 |Type|Icon|Description|Storage Type|Default Value|
 |---|---|---|---|---|
-| Multi Select | ![New Multi Select Icon](https://github.com/kkukshtel/Depot/raw/master/images/icons/newMulti.png) | Several choices between a set number of choices | Array of selected values as string | `""` |
+| Multi Select | ![New Multi Select Icon](https://github.com/kkukshtel/Depot/raw/master/images/icons/newMulti.png) | Several choices between a set number of choices | Array of selected values as strings | `[]` |
 
 ### Column Config Options
 
