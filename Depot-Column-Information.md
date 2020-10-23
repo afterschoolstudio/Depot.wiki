@@ -30,22 +30,25 @@ This is an overview of all the column types currently in Depot. Most every colum
 [Line Reference](#Line-Reference)  
 [Sheet Reference](#Sheet-Reference)  
 [List](#List)  
+[File](#File)  
+[Properties](#Properties)  
+
 
 ## GUID
 
 A GUID is a non-optional column that any given line has. These are used as a way to reference lines for LineRef columns, and also give you the ability to uniquely reference any line in your Depot file.
 
-|Type|Description|Storage Type|Default Value|
-|---|---|---|---|
-| GUID | A generated GUID for the given line. These cannot be edited. | String value | guid as string |
+|Type|Icon|Description|Storage Type|Default Value|
+|---|---|---|---|---|
+| GUID | None | A generated GUID for the given line. These cannot be edited. | String value | guid as string |
 
 ## ID
 
 The ID is the "name" of the line, and is used by default as the line's display column when references somewhere else.
 
-|Type|Description|Storage Type|Default Value|
-|---|---|---|---|
-| ID | The ID of a column. These are ideally unique, and Depot will warn you if you duplicate the value. | String value | index in sheet as string |
+|Type|Icon|Description|Storage Type|Default Value|
+|---|---|---|---|---|
+| ID | None | The ID of a column. These are ideally unique, and Depot will warn you if you duplicate the value. | String value | index in sheet as string |
 
 ## Text
 
@@ -184,7 +187,7 @@ A Multi-Select column allows you to choose any combination of options from a lis
 
 |Type|Icon|Description|Storage Type|Default Value|
 |---|---|---|---|---|
-| Multi Select | ![New Multi Select Icon](https://github.com/kkukshtel/Depot/raw/master/images/icons/newMulti.png) | Several choices between a set number of choices | Array of selected values as strings | `[]` |
+| Multi Select | ![New Multi Select Icon](https://github.com/kkukshtel/Depot/raw/master/images/icons/newMulti.png) | Several choices between a set number of choices | Array of selected values as strings | `` |
 
 ### Column Config Options
 
@@ -194,8 +197,8 @@ These are the options available when creating or editing a Multi Select column
 |---|---|
 | name | The name of the column. A line's value for this column will use this name as its key |
 | description | Description for the column. This is displayed if you hover the column |
-| defaultValue | The default value for this multi select. This should be an option or comma separated array of options from the declared options below. Depot does not currently validate what you enter here, so b careful. Additionally, Multi Select columns do have the option to select no option. In the Depot file, this is saved as an empty string, `" |
-| options | The options for this column. Options should be declared as list of comma separated values. Example `item1, item2, item3` |
+| defaultValue | The default value for this multi select. This should be an option or comma seperated array of options from the declared options below. Depot does not currently validate what you enter here, so b careful. Additionally, Multi Select columns do have the option to select no option. In the Depot file, this is saved as an empty string, `" |
+| options | The options for this column. Options should be declared as list of comma seperated values. Exampe `item1, item2, item3` |
 | displayType | Should this field display horizontally or vertically in line. |
 
 ## Line Reference
@@ -250,5 +253,40 @@ These are the options available when creating or editing a List column
 |Name|Description|
 |---|---|
 | name | The name of the column. A line's value for this column will use this name as its key. Additionally, when you create this column, the name here is used as the name of the underlying sheet this List uses to structure its data. |
+| description | Description for the column. This is displayed if you hover the column |
+
+## File
+
+File columns are used to link in files to your Depot file. These files are not bundled and compressed into your Depot file - they are simply paths to the file. Note that because you're linking to an external resource here, Depot will not update itself if you move the file.
+
+|Type|Icon|Description|Storage Type|Default Value|
+|---|---|---|---|---|
+| File | ![New File Reference](https://github.com/kkukshtel/Depot/raw/master/images/icons/newFile.png) | Path to a file relative to the location of the Depot file (displayed in the sheet) | String relative path to the image | `""` |
+
+### Column Config Options
+
+These are the options available when creating or editing a File column
+
+|Name|Description|
+|---|---|
+| name | The name of the column. A line's value for this column will use this name as its key |
+| description | Description for the column. This is displayed if you hover the column |
+| defaultValue | A default value for this column. Note that this is a file path. |
+
+## Properties
+
+Properties are another complex type offered in Depot. They allow you to nest data inside a given line at the "top level" of that object instead of needing to use an array. For example, a sheet/list-only structure would mean that accessing the `attack_power` of a creature (at index `0`) would need to be done like `sheets[0].lines[0].stats[0].attack_power`. However, a creature may only ever have one set of stats, so by using props we can instead access attack power by `sheets[0].lines[0].stats.attack_power`. Additionally, props can be nested inside of lists and other props, so you're free to configure your data however you like. Props also use a similar form to lists, where defining the prop fields means those fields are shared across all line entries, but the data is line specific.
+
+|Type|Icon|Description|Storage Type|Default Value|
+|---|---|---|---|---|
+| Properties | ![New Properties](https://github.com/kkukshtel/Depot/raw/master/images/icons/newProps.png) | This is a top level JSON object that allows you to specify properties for lines and index them directly from a line instead of needing to use an array. | JSON Object | `{}` |
+
+### Column Config Options
+
+These are the options available when creating or editing a Properties column
+
+|Name|Description|
+|---|---|
+| name | The name of the column. A line's value for this column will use this name as its key |
 | description | Description for the column. This is displayed if you hover the column |
 
