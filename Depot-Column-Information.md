@@ -32,7 +32,7 @@ This is an overview of all the column types currently in Depot. Most every colum
 [List](#List)  
 [File](#File)  
 [Properties](#Properties)  
-
+[Grid](#Grid)
 
 ## GUID
 
@@ -280,6 +280,25 @@ Properties are another complex type offered in Depot. They allow you to nest dat
 |Type|Icon|Description|Storage Type|Default Value|
 |---|---|---|---|---|
 | Properties | ![New Properties](https://github.com/kkukshtel/Depot/raw/master/images/icons/newProps.png) | This is a top level JSON object that allows you to specify properties for lines and index them directly from a line instead of needing to use an array. | JSON Object | `{}` |
+
+### Column Config Options
+
+These are the options available when creating or editing a Properties column
+
+|Name|Description|
+|---|---|
+| name | The name of the column. A line's value for this column will use this name as its key |
+| description | Description for the column. This is displayed if you hover the column |
+
+## Grid
+
+Grid(s), similar to Properties, allow you to nest data inside a given line at the "top level" of that object instead of needing to use an array. However, wheras Properties nest the contained data as an object, Grid allows you to nest the data as entries in an array. Each array index can also have its own specified type, so you are able to construct arrays of values that don't necessarily share the same type. Your implementing program can refer to the column information to know how to parse the array. Grids allow you then to access data values by index, so you can do things like `sheets[0].lines[0].myGrid[0]` to retrieve the first element of the Grid defined by the myGrid value. Like props, grids can be nested inside of lists and other props, so you're free to configure your data however you like.
+
+The types of entries allowed for Grid indices are currently limited to "primitive" types (`int`, `bool`, `float`, `text`, `longtext`). However this is not a hard limitation on Depot, and represents only my limited time to work on the tool.
+
+|Type|Icon|Description|Storage Type|Default Value|
+|---|---|---|---|---|
+| Grid | ![New Grid](https://github.com/kkukshtel/Depot/raw/master/images/icons/newGrid.png) | This is a top level Array object that allows you to specify an array of values and index them directly from a line instead of needing to use a list on entries. | Array | `[true,true,true,true]` |
 
 ### Column Config Options
 
