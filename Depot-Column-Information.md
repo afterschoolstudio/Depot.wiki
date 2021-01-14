@@ -302,10 +302,15 @@ The types of entries allowed for Grid indices are currently limited to "primitiv
 
 ### Column Config Options
 
-These are the options available when creating or editing a Properties column
+These are the options available when creating or editing a Grid column
 
 |Name|Description|
 |---|---|
 | name | The name of the column. A line's value for this column will use this name as its key |
 | description | Description for the column. This is displayed if you hover the column |
+| Length | This is how long the underlying array of values is. Modifying the size of the array will affect your existing values. Making the array longer will add in new values to each line where the new entries have the default values set in the grid config. Making the array smaller will slice off the values that are now out of range. |
+| Display Width| Instead of always displaying the Grid in a straight left to right line, you can make the grid "wrap" by setting a width here that will define the number of displayed values per "line" when displaying the grid. |
+| Column Width| This defines the width in pixels of a given grid entry. |
+| Column Height| This defines the height in pixels of a given grid entry. |
+| Grid | Below the normal config settings you can see a preview of the grid you are defining. The dropdown menu allows you to assign the type of value for the corresponding index, and the field below that allows you to set the default value for that index. |
 
