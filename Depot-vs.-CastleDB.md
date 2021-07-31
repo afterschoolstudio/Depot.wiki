@@ -29,11 +29,11 @@ Right now, Depot offers a subset of the features of CastleDB. Consult the chart 
 |Enumeration|✅|"Single Select" in Depot|
 |Flags|✅|"Multi Select" in Depot|
 |Reference|✅|"Line Reference" in Depot|
-|File|❌|On Roadmap|
+|File|✅||
 |Tile|❌||
 |List|✅||
 |Custom|❌|On Roadmap|
-|Properties|❌|On Roadmap|
+|Properties|✅||
 |Dynamic|❌|On Roadmap|
 |Data/Tile Layer|❌||
 |Validation|✅|Depot enforces this right now for IDs to make sure they aren't the same, and won't let you create sheets with the same names|
